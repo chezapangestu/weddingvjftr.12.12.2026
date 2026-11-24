@@ -1,26 +1,139 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tailwindcss";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    font-family: var(--font-lora), Georgia, serif;
+    background-color: #461309;
+  }
+  h1,
+  .font-display {
+    font-family: var(--font-playfair), serif;
+  }
+  h2,
+  h3,
+  .font-script {
+    font-family: var(--font-script), cursive;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Tekstur Kertas Vintage Cream */
+.paper-texture {
+  background-color: #f4e3c8;
+  background-image:
+    radial-gradient(rgba(90, 27, 14, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(90, 27, 14, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position:
+    0 0,
+    12px 12px;
+}
+
+/* Bingkai Prangko (Postage Stamp Border) */
+.postage-stamp {
+  position: relative;
+  padding: 12px;
+  background: #f4e3c8;
+  box-shadow: 0 10px 25px rgba(45, 11, 5, 0.25);
+  background-image:
+    radial-gradient(circle at 0 0, transparent 0, transparent 4px, #f4e3c8 5px),
+    radial-gradient(
+      circle at 100% 0,
+      transparent 0,
+      transparent 4px,
+      #f4e3c8 5px
+    ),
+    radial-gradient(
+      circle at 0 100%,
+      transparent 0,
+      transparent 4px,
+      #f4e3c8 5px
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      transparent 0,
+      transparent 4px,
+      #f4e3c8 5px
+    );
+  border: 3px dashed rgba(90, 27, 14, 0.35);
+}
+
+/* Efek Selotip (Washi Tape) di Atas Foto */
+.washi-tape {
+  background-color: rgba(232, 207, 168, 0.85);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  border-left: 1px dashed rgba(90, 27, 14, 0.2);
+  border-right: 1px dashed rgba(90, 27, 14, 0.2);
+}
+
+/* Animasi Putar Piringan Audio */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+/* Tekstur Kertas Vintage Cream */
+.paper-texture {
+  background-color: #f4e3c8;
+  background-image:
+    radial-gradient(rgba(90, 27, 14, 0.07) 1px, transparent 0),
+    radial-gradient(rgba(90, 27, 14, 0.045) 1px, transparent 0),
+    repeating-linear-gradient(
+      90deg,
+      rgba(90, 27, 14, 0.015) 0px,
+      rgba(90, 27, 14, 0.015) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+  background-size:
+    24px 24px,
+    14px 14px,
+    100% 100%;
+  background-position:
+    0 0,
+    7px 7px,
+    0 0;
+}
+
+/* Tekstur Kertas Vintage Maroon */
+.paper-texture-maroon {
+  background-color: #5a1b0e;
+  background-image:
+    radial-gradient(rgba(244, 227, 200, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(36, 8, 3, 0.22) 1px, transparent 0),
+    repeating-linear-gradient(
+      90deg,
+      rgba(244, 227, 200, 0.018) 0px,
+      rgba(244, 227, 200, 0.018) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+  background-size:
+    24px 24px,
+    14px 14px,
+    100% 100%;
+  background-position:
+    0 0,
+    7px 7px,
+    0 0;
+}
+
+/* Bayangan halus di bawah tepi robekan kertas */
+.paper-edge-shadow {
+  filter: drop-shadow(0 6px 6px rgba(36, 8, 3, 0.28));
+}
+
+/* Kedalaman tepi atas/bawah antar lembar kertas */
+.paper-layer-shadow {
+  box-shadow:
+    inset 0 8px 12px -8px rgba(36, 8, 3, 0.22),
+    inset 0 -8px 12px -8px rgba(36, 8, 3, 0.18);
 }
