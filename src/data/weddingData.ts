@@ -44,18 +44,16 @@ export const weddingData: WeddingData = {
   couple: {
     nickname: "Fitri & Vijay",
     groom: {
-      fullName: "Vijay Cheza Pangestu, S.Kom.",
-      parents: "Putra Kedua dari Alm. Bpk. Jaka & Ibu Emmy",
+      fullName: "Vijay Cheza Pangestu",
+      parents: "Putra Kedua dari Alm. Bapak. Jaka & Ibu Emmy",
       instagram: "@vijaycheza",
-      photo:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
+      photo: "/image/mempelai-1.webp",
     },
     bride: {
-      fullName: "Fitri Yuni, A.Md.S.I.Ak",
-      parents: "Putri Kedua dari Bpk. Dadang & Ibu Yuyun",
+      fullName: "Fitri Yuni",
+      parents: "Putri Kedua dari Bapak. Dadang & Ibu Yuyun",
       instagram: "@fitri.yuni",
-      photo:
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&q=80",
+      photo: "/image/mempelai-2.webp",
     },
     heroPhoto: "/image/hero-1.webp",
   },
@@ -67,7 +65,7 @@ Nothing extraordinary happened between us at first. Just two colleagues, sharing
 
 Months passed before we finally found ourselves talking, just the two of us. And somehow, conversation came so naturally. We discovered little pieces of ourselves in each other—our shared hobbies, the music we loved, our favourite foods, and countless other things that made us wonder how two people could have so much in common.
 
-Then came that one ride home, with Malibu Night-LANY songs playing in the background. Somewhere between the melodies, the conversations, and the quiet moments, we found our click. A feeling that was difficult to explain, yet impossible to ignore.
+Then came that one ride home, with Malibu Night-LANY songs playing in the background. Somewhere between the melodies, the conversations, and the quiet moments, we found our *click.* A feeling that was difficult to explain, yet impossible to ignore.
 
 From then on, it wasn't just about two people who happened to meet. It was about two hearts choosing to walk in the same direction, making a promise to turn each other's dreams into something real.
 
@@ -81,22 +79,22 @@ And when our day finally comes, we'll bring all those dreams a little closer to 
 
 And with that, we begin it all with one beautiful word—
 
-Bismillah.`,
+*Bismillah.*`,
   event: {
     dateISO: "2026-12-12T08:00:00+07:00",
     displayDate: "Sabtu, 12 Desember 2026",
     akad: {
       title: "Akad Nikah",
       time: "08.00 - 10.00 WIB",
-      venue: "Ponyo® Resto & Wedding - Cinunuk Cileunyi",
+      venue: "Masjid Al-Amanah, Ponyo Resto & Wedding - Cinunuk Cileunyi",
       address:
         "Jl. Raya Cinunuk No.186, Cinunuk, Kec. Cileunyi, Kabupaten Bandung, Jawa Barat 40624",
-      mapUrl: "https://maps.app.goo.gl/Gi4JyZjuLXGyjiZ78",
+      mapUrl: "https://maps.app.goo.gl/YxLmGAQMyhWin5cL7",
     },
     resepsi: {
       title: "Resepsi Pernikahan",
       time: "11.00 - 14.00 WIB",
-      venue: "Ponyo® Resto & Wedding - Cinunuk Cileunyi",
+      venue: "Ponyo Resto & Wedding - Cinunuk Cileunyi",
       address:
         "Jl. Raya Cinunuk No.186, Cinunuk, Kec. Cileunyi, Kabupaten Bandung, Jawa Barat 40624",
       mapUrl: "https://maps.app.goo.gl/Gi4JyZjuLXGyjiZ78",
@@ -108,18 +106,16 @@ Bismillah.`,
   },
   gallery: [
     "/image/gallery-1.webp",
-    "/image/gallery-2.webp",
-    "/image/gallery-3.webp",
     "/image/gallery-4.webp",
     "/image/gallery-5.webp",
     "/image/gallery-6.webp",
+    "/image/gallery-2.webp",
+    "/image/gallery-3.webp",
   ],
   gift: {
     bankName: "Mandiri",
     accountNumber: "1300018577992",
     accountHolder: "Fitri Yuni",
   },
-  // audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-  // audioUrl: "/audio/kita-usahakan-rumah-itu.mp3",
   audioUrl: "/audio/1000x.mp3",
 };

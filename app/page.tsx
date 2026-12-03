@@ -192,7 +192,7 @@ function InvitationContent() {
                   <p className="text-xs uppercase tracking-[0.25em] mb-2">
                     Save The Date
                   </p>
-                  <h1 className="font-script text-5xl md:text-6xl text-[#5A1B0E] mb-4">
+                  <h1 className="font-script font-bold text-5xl md:text-6xl text-[#5A1B0E] mb-4">
                     {weddingData.couple.nickname}
                   </h1>
                 </TornReveal>
@@ -277,7 +277,7 @@ function InvitationContent() {
                     <RibbonIllustration className="w-full h-full" />
                   </FloatingSketch>
                   <h2 className="font-script text-4xl font-bold tracking-wide text-[#5A1B0E] mb-2">
-                    Mempelai
+                    The Couple
                   </h2>
                   <p className="text-xs mt-2 mb-8 text-[#5A1B0E]/80">
                     Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud
@@ -285,7 +285,7 @@ function InvitationContent() {
                   </p>
                 </TornReveal>
 
-                <TornReveal direction="right" className="mb-10 relative">
+                <TornReveal direction="right" className="relative">
                   <FloatingSketch
                     className="w-14 h-14 absolute top-2 right-4 text-[#5A1B0E]/60 pointer-events-none"
                     duration={5.5}
@@ -311,7 +311,7 @@ function InvitationContent() {
 
                 <TornReveal className="flex flex-col items-center my-4 text-[#5A1B0E]">
                   <TwinHeartsSketch className="w-20 h-14" />
-                  <span className="font-script text-3xl -mt-1">&amp;</span>
+                  {/* <span className="font-script text-3xl -mt-1">&amp;</span> */}
                 </TornReveal>
 
                 <TornReveal direction="left" className="relative">
@@ -423,8 +423,8 @@ function InvitationContent() {
                   >
                     <RoseSketch className="w-full h-full" />
                   </FloatingSketch>
-                  <h2 className="font-display text-2xl font-bold uppercase tracking-wider mb-6">
-                    Potret Bahagia
+                  <h2 className="font-script text-5xl font-bold  tracking-wider mb-6">
+                    Gallery
                   </h2>
                 </TornReveal>
 
@@ -491,7 +491,7 @@ function InvitationContent() {
                       <p className="font-bold text-sm">
                         {weddingData.gift.bankName}
                       </p>
-                      <p className="font-display text-lg font-bold tracking-wider my-1">
+                      <p className="font-display text-3xl font-bold tracking-wider my-1">
                         {weddingData.gift.accountNumber}
                       </p>
                       <p className="text-xs">
@@ -544,6 +544,12 @@ function InvitationContent() {
                   </p>
                   <p className="text-xs opacity-75">
                     Terima kasih atas doa dan kehadiran Anda
+                  </p>
+                  <p className="text-xl font-script opacity-75 mt-1">
+                    #CHEZingDreamWithFITRI
+                  </p>
+                  <p className="text-[10px] font-script opacity-75 mt-10">
+                    © {new Date().getFullYear()} fitri.vijay.project
                   </p>
                 </TornReveal>
               </footer>

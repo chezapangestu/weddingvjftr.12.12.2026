@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Fragment } from "react";
 import {
   BotanicalSketch,
   HandDrawnHeart,
@@ -13,12 +14,42 @@ interface TornStoryPaperProps {
   story: string;
 }
 
+function renderFormattedStory(rawText: string) {
+  // Pisahkan bagian *italic* menggunakan regex non-greedy
+  const parts = rawText.split(/(\*[^*]+\*)/g);
+
+  return parts.map((part, partIndex) => {
+    const isItalic =
+      part.startsWith("*") && part.endsWith("*") && part.length > 2;
+    const cleanText = isItalic ? part.slice(1, -1) : part;
+
+    // Pecah baris baru (\n) menjadi <br />
+    const lines = cleanText.split("\n");
+    const formattedLines = lines.map((line, lineIndex) => (
+      <Fragment key={`${partIndex}-${lineIndex}`}>
+        {line}
+        {lineIndex < lines.length - 1 && <br />}
+      </Fragment>
+    ));
+
+    if (isItalic) {
+      return (
+        <em key={partIndex} className="italic font-medium text-[#5A1B0E]">
+          {formattedLines}
+        </em>
+      );
+    }
+
+    return <Fragment key={partIndex}>{formattedLines}</Fragment>;
+  });
+}
+
 export default function TornStoryPaper({
   title = "Our Story",
   story,
 }: TornStoryPaperProps) {
   return (
-    <section className="paper-texture paper-layer-shadow text-[#F4E3C8] py-12 px-5 relative overflow-hidden">
+    <section className="paper-texture  text-[#F4E3C8] py-12 px-5 relative overflow-hidden">
       <FloatingSketch
         className="w-20 h-20 -top-2 -left-3 text-[#F4E3C8]/30 pointer-events-none absolute"
         duration={6}
@@ -65,8 +96,8 @@ export default function TornStoryPaper({
 
           {/* Badan kertas paragraf */}
           <div className="paper-texture text-[#5A1B0E] px-6 py-6 relative">
-            <p className="whitespace-pre-line text-sm leading-relaxed text-center text-[#5A1B0E]/90">
-              {story}
+            <p className="text-sm leading-relaxed text-center text-[#5A1B0E]/90">
+              {renderFormattedStory(story)}
             </p>
           </div>
 
