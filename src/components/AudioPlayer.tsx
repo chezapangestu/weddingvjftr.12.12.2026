@@ -67,7 +67,7 @@ export default function AudioPlayer({
         type="button"
         onClick={toggleAudio}
         aria-label={isPlaying ? "Pause Musik" : "Play Musik"}
-        className="group flex items-center gap-2 bg-[#5A1B0E] text-[#F4E3C8] border-2 border-[#F4E3C8] px-3.5 py-2.5 rounded-full shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        className="group flex flex-col items-center gap-2 opacity-90 bg-[#5A1B0E] text-[#F4E3C8] border-2 border-[#F4E3C8] px-3.5 py-2.5 rounded-xl shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer"
       >
         <Disc3 className={`w-5 h-5 ${isPlaying ? "animate-spin-slow" : ""}`} />
         <span className="text-xs font-medium tracking-wider uppercase hidden sm:inline">

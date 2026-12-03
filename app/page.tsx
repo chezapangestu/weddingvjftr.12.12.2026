@@ -34,6 +34,7 @@ import {
   ParallaxPostcard,
   FloatingSketch,
 } from "@/src/components/MotionEffects";
+import TornStoryPaper from "@/src/components/TornStoryPaper";
 
 function InvitationContent() {
   const searchParams = useSearchParams();
@@ -338,12 +339,12 @@ function InvitationContent() {
                 </TornReveal>
               </section>
 
-              <TornReveal direction="up" className="paper-edge-shadow">
+              <TornReveal direction="up">
                 <TornPaperDivider fill="#5A1B0E" />
               </TornReveal>
 
               {/* 4. RANGKAIAN ACARA */}
-              <section className="paper-texture-maroon paper-layer-shadow text-[#F4E3C8] py-12 px-6">
+              <section className="paper-texture-maroon text-[#F4E3C8] py-12 px-6">
                 <TornReveal className="text-center mb-8">
                   <FloatingSketch
                     className="w-16 h-16 mx-auto mb-1 text-[#F4E3C8]/75"
@@ -408,7 +409,7 @@ function InvitationContent() {
               </section>
 
               <div className="paper-texture-maroon">
-                <TornReveal direction="up" className="paper-edge-shadow">
+                <TornReveal direction="up" className="">
                   <TornPaperDivider fill="#F4E3C8" />
                 </TornReveal>
               </div>
@@ -453,6 +454,11 @@ function InvitationContent() {
                   ))}
                 </div>
 
+                <div className="mt-12">
+                  {/* 2B. STORY SECTION (POTONGAN KERTAS SOEK) */}
+                  <TornStoryPaper story={weddingData.story} />
+                </div>
+
                 <TornReveal className="mt-6">
                   <TwinHeartsSketch className="w-20 h-14 mx-auto text-[#5A1B0E]/75" />
                 </TornReveal>
@@ -467,7 +473,7 @@ function InvitationContent() {
               </section>
 
               {/* 6. AMPLOP DIGITAL */}
-              <section className="paper-texture paper-layer-shadow py-8 px-6">
+              <section className="paper-texture  py-8 px-6">
                 <TornReveal>
                   <div className="border-2 border-[#5A1B0E] p-6 text-center paper-texture relative overflow-hidden">
                     <FloralCornerCluster className="w-16 h-16 absolute -top-2 -right-2 text-[#5A1B0E]/45 pointer-events-none" />
@@ -511,7 +517,7 @@ function InvitationContent() {
               </section>
 
               {/* 7. RSVP & UCAPAN */}
-              <section className="paper-texture paper-layer-shadow py-10 px-6">
+              {/* <section className="paper-texture paper-layer-shadow py-10 px-6">
                 <TornReveal className="text-center mb-6">
                   <TwinHeartsSketch className="w-20 h-14 mx-auto mb-1 text-[#5A1B0E]" />
                   <h2 className="font-display text-2xl font-bold uppercase tracking-wider">
@@ -521,7 +527,7 @@ function InvitationContent() {
                 <TornReveal delay={0.1}>
                   <RsvpSection />
                 </TornReveal>
-              </section>
+              </section> */}
 
               {/* FOOTER */}
               <footer className="paper-texture-maroon paper-layer-shadow text-[#F4E3C8] py-10 px-6 text-center relative overflow-hidden">
