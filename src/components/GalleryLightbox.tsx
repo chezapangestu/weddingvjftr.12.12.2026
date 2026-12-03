@@ -78,7 +78,7 @@ export default function GalleryLightbox({
             onClick={(e) => e.stopPropagation()}
             className="relative max-w-md w-full paper-texture p-3 sm:p-4 shadow-2xl border-2 border-[#F4E3C8]"
           >
-            <div className="washi-tape w-24 h-6 -top-3 left-1/2 -translate-x-1/2 -rotate-1 z-10 absolute" />
+            <div className="washi-tape w-24 h-6 -top-3 left-1/2 -translate-x-1/2 -rotate-6 z-10 absolute" />
 
             <div className="overflow-hidden border border-dashed border-[#5A1B0E]/40 bg-[#5A1B0E]/5">
               <img
@@ -89,7 +89,7 @@ export default function GalleryLightbox({
             </div>
 
             <div className="mt-3 flex items-center justify-between text-xs text-[#5A1B0E] px-1">
-              <span className="font-script italic">Potret Kenangan</span>
+              <span className="font-script italic text-lg">Kolase</span>
               <span className="font-semibold tracking-widest">
                 {activeIndex + 1} / {images.length}
               </span>

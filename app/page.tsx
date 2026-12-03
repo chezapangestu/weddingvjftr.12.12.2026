@@ -38,7 +38,36 @@ import TornStoryPaper from "@/src/components/TornStoryPaper";
 
 function InvitationContent() {
   const searchParams = useSearchParams();
-  const guestName = searchParams.get("to") || "Tamu Undangan Spesial";
+  // const guestName = searchParams.get("to") || "Tamu Undangan Spesial";
+  const rawGuestName = searchParams.get("to")?.trim();
+
+  const guestName = rawGuestName
+    ? rawGuestName
+        .split(/\s+/)
+        .map(
+          (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase(),
+        )
+        .join(" ")
+    : "Tamu Undangan Spesial";
+
+  // 1. Sembunyikan audio player + hapus elemen audio jika ?noAudio=1 atau ?noAudio=true
+  const noAudioParam = searchParams.get("noAudio")?.toLowerCase();
+  const hideAudio = noAudioParam === "1" || noAudioParam === "true";
+
+  // 2. Volume audio: mendukung ?vol=40 atau ?vol=0.4 (default 1 = 100%)
+  const volParam = searchParams.get("vol") ?? searchParams.get("volume");
+  const parsedVolume = (() => {
+    if (volParam === null) return 1;
+    const num = Number(volParam);
+    if (Number.isNaN(num)) return 1;
+    // Jika diisi angka > 1 (misal 40), anggap persentase (40 / 100 = 0.4)
+    const normalized = num > 1 ? num / 100 : num;
+    return Math.max(0, Math.min(1, normalized));
+  })();
+
+  // 3. Nonaktifkan loop jika ?noLoop=1 atau ?noLoop=true (default true)
+  const noLoopParam = searchParams.get("noLoop")?.toLowerCase();
+  const isAudioLoop = !(noLoopParam === "1" || noLoopParam === "true");
 
   const [isOpened, setIsOpened] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -115,7 +144,7 @@ function InvitationContent() {
 
               {/* Bingkai Prangko Foto Hero */}
               <ParallaxPostcard offset={12} className="relative my-1 z-10">
-                <div className="washi-tape w-20 h-5 absolute -top-2.5 left-1/2 -translate-x-1/2 -rotate-2 z-10" />
+                <div className="washi-tape w-20 h-5 absolute -top-2.5 left-1/2 -translate-x-1/2 -rotate-6 z-10" />
                 <div className="postage-stamp w-52 h-56 sm:w-56 sm:h-60">
                   <img
                     src={weddingData.couple.heroPhoto}
@@ -144,7 +173,7 @@ function InvitationContent() {
                   <p className="text-[11px] italic text-[#5A1B0E]/80">
                     Kepada Yth. Bapak/Ibu/Saudara/i:
                   </p>
-                  <p className="font-display font-bold text-base mt-0.5">
+                  <p className="font-display font-bold text-lg mt-0.5">
                     {guestName}
                   </p>
                 </motion.div>
@@ -201,7 +230,7 @@ function InvitationContent() {
                   offset={26}
                   className="relative inline-block my-4"
                 >
-                  <div className="washi-tape w-28 h-6 absolute -top-3 left-1/2 -translate-x-1/2 rotate-1 z-10" />
+                  <div className="washi-tape w-28 h-6 absolute -top-3 left-1/2 -translate-x-1/2 rotate-6 z-10" />
                   <div className="postage-stamp w-64 h-80 mx-auto">
                     <img
                       src={weddingData.couple.heroPhoto}
@@ -213,7 +242,7 @@ function InvitationContent() {
 
                 <TornReveal delay={0.15}>
                   <HandDrawnHeart className="w-9 h-9 mx-auto mt-3 mb-1 text-[#5A1B0E]/85" />
-                  <p className="font-display text-base font-semibold mt-2">
+                  <p className="font-display text-xl font-semibold mt-2">
                     {weddingData.event.displayDate}
                   </p>
                   <Countdown targetDate={weddingData.event.dateISO} />
@@ -251,7 +280,10 @@ function InvitationContent() {
                   >
                     <HandDrawnHeart className="w-10 h-10 mx-auto opacity-90" />
                   </motion.div>
-                  <p className="text-sm italic leading-relaxed opacity-95">
+                  <p className="text-xl leading-relaxed opacity-95">
+                    {weddingData.quote.arabic}
+                  </p>
+                  <p className="text-sm italic leading-relaxed opacity-95 mt-10">
                     &ldquo;{weddingData.quote.text}&rdquo;
                   </p>
                   <p className="text-xs uppercase tracking-widest mt-4 font-semibold text-[#F4E3C8]/80">
@@ -280,8 +312,9 @@ function InvitationContent() {
                     The Couple
                   </h2>
                   <p className="text-xs mt-2 mb-8 text-[#5A1B0E]/80">
-                    Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud
-                    menyelenggarakan pernikahan putra-putri kami:
+                    Dengan memohon rahmat dan ridho اللَّهُ سُبْحَانَهُ
+                    وَتَعَالَى, kami bermaksud menyelenggarakan pernikahan
+                    putra-putri kami:
                   </p>
                 </TornReveal>
 
@@ -304,7 +337,7 @@ function InvitationContent() {
                   <h3 className="font-script text-3xl font-bold">
                     {weddingData.couple.groom.fullName}
                   </h3>
-                  <p className="text-xs mt-1 px-6 text-[#5A1B0E]/85">
+                  <p className="text-[1rem] mt-1 px-6 text-[#5A1B0E]/85">
                     {weddingData.couple.groom.parents}
                   </p>
                 </TornReveal>
@@ -333,7 +366,7 @@ function InvitationContent() {
                   <h3 className="font-script text-3xl font-bold">
                     {weddingData.couple.bride.fullName}
                   </h3>
-                  <p className="text-xs mt-1 px-6 text-[#5A1B0E]/85">
+                  <p className="text-[1rem] mt-1 px-6 text-[#5A1B0E]/85">
                     {weddingData.couple.bride.parents}
                   </p>
                 </TornReveal>
@@ -369,7 +402,7 @@ function InvitationContent() {
                           transition={{ duration: 0.25 }}
                           className="paper-texture text-[#5A1B0E] p-6 relative shadow-xl border-4 border-double border-[#5A1B0E]"
                         >
-                          <div className="washi-tape w-20 h-5 absolute -top-2.5 left-1/2 -translate-x-1/2" />
+                          <div className="washi-tape w-20 h-5 absolute -top-2.5 left-1/2 rotate-3 -translate-x-1/2" />
                           <HandDrawnHeart className="w-8 h-8 absolute top-3 right-3 text-[#5A1B0E]/55 pointer-events-none" />
                           <h3 className="font-display text-xl font-bold text-center border-b border-dashed border-[#5A1B0E]/40 pb-3">
                             {item.title}
@@ -482,9 +515,9 @@ function InvitationContent() {
                       Tanda Kasih
                     </h2>
                     <p className="text-xs mt-2 mb-4 text-[#5A1B0E]/80">
-                      Doa restu Anda merupakan karunia terindah bagi kami. Namun
-                      jika memberi adalah ungkapan tanda kasih, Anda dapat
-                      mengirimkannya melalui:
+                      Kehadiran, doa, dan restu Anda sudah lebih dari cukup bagi
+                      kami. Namun jika berkenan memberikan tanda kasih, Anda
+                      dapat mengirimkannya melalui:✨
                     </p>
 
                     <div className="p-4 border border-dashed border-[#5A1B0E]/50 bg-[#F4E3C8]/50">
@@ -529,6 +562,10 @@ function InvitationContent() {
                 </TornReveal>
               </section> */}
 
+              <TornReveal direction="up">
+                <TornPaperDivider fill="#5A1B0E" />
+              </TornReveal>
+
               {/* FOOTER */}
               <footer className="paper-texture-maroon paper-layer-shadow text-[#F4E3C8] py-10 px-6 text-center relative overflow-hidden">
                 <FloatingSketch
@@ -557,10 +594,14 @@ function InvitationContent() {
           )}
         </AnimatePresence>
 
-        <AudioPlayer
-          audioUrl={weddingData.audioUrl}
-          autoPlayTrigger={isOpened}
-        />
+        {!hideAudio && (
+          <AudioPlayer
+            audioUrl={weddingData.audioUrl}
+            autoPlayTrigger={isOpened}
+            volume={parsedVolume}
+            loop={isAudioLoop}
+          />
+        )}
       </div>
     </main>
   );

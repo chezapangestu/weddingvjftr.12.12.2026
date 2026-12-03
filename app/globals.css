@@ -128,12 +128,12 @@
 
 /* Bayangan halus di bawah tepi robekan kertas */
 .paper-edge-shadow {
-  filter: drop-shadow(0 6px 6px rgba(36, 8, 3, 0.28));
+  /* filter: drop-shadow(0 6px 6px rgba(36, 8, 3, 0.28)); */
 }
 
 /* Kedalaman tepi atas/bawah antar lembar kertas */
 .paper-layer-shadow {
-  box-shadow:
+  /* box-shadow:
     inset 0 8px 12px -8px rgba(36, 8, 3, 0.22),
-    inset 0 -8px 12px -8px rgba(36, 8, 3, 0.18);
+    inset 0 -8px 12px -8px rgba(36, 8, 3, 0.18); */
 }

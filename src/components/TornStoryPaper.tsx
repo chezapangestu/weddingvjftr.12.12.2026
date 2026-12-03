@@ -79,7 +79,7 @@ export default function TornStoryPaper({
           className="relative mx-auto max-w-md -rotate-[0.5deg] filter drop-shadow-[0_2px_2px_rgba(24,5,2,0.45)]"
         >
           {/* Selotip vintage di bagian atas robekan kertas */}
-          <div className="washi-tape w-24 h-5 -top-3.0 left-1/2 -translate-x-1/2 -rotate-2 z-20 absolute" />
+          <div className="washi-tape w-24 h-5 -top-3.0 left-1/2 -translate-x-1/2 -rotate-6 z-20 absolute" />
 
           {/* Robekan tepi atas */}
           <svg
@@ -96,7 +96,7 @@ export default function TornStoryPaper({
 
           {/* Badan kertas paragraf */}
           <div className="paper-texture text-[#5A1B0E] px-6 py-6 relative">
-            <p className="text-sm leading-relaxed text-center text-[#5A1B0E]/90">
+            <p className="text-sm leading-relaxed text-justify text-[#5A1B0E]/90">
               {renderFormattedStory(story)}
             </p>
           </div>
