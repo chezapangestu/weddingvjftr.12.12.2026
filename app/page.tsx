@@ -136,7 +136,7 @@ function InvitationContent() {
                 <p className="text-[20px] uppercase tracking-[0.25em] text-[#5A1B0E]/80">
                   The Wedding Of
                 </p>
-                <h1 className="font-script text-7xl font-bold text-[#5A1B0E] leading-none mt-20">
+                <h1 className="font-script text-5xl font-bold text-[#5A1B0E] leading-none mt-20">
                   {weddingData.couple.nickname}
                 </h1>
                 <TwinHeartsSketch className="w-16 h-10 text-[#5A1B0E] -mt-1" />
