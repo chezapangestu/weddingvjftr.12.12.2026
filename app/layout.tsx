@@ -19,7 +19,7 @@ const caveat = Caveat({
 });
 
 const siteUrl = "https://wedding-fitri-vijay.vercel.app";
-const ogImageUrl = "/images/og-image.png"; // Replace with the actual path to your OG image
+const ogImageUrl = "/image/og-image.png"; // Replace with the actual path to your OG image
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
