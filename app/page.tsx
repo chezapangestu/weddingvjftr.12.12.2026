@@ -493,9 +493,9 @@ function InvitationContent() {
                   <TornStoryPaper story={weddingData.story} />
                 </div>
 
-                <TornReveal className="mt-6">
+                {/* <TornReveal className="mt-6">
                   <TwinHeartsSketch className="w-20 h-14 mx-auto text-[#5A1B0E]/75" />
-                </TornReveal>
+                </TornReveal> */}
 
                 <GalleryLightbox
                   images={weddingData.gallery}
@@ -551,17 +551,17 @@ function InvitationContent() {
               </section>
 
               {/* 7. RSVP & UCAPAN */}
-              {/* <section className="paper-texture paper-layer-shadow py-10 px-6">
+              <section className="paper-texture paper-layer-shadow py-10 px-6">
                 <TornReveal className="text-center mb-6">
-                  <TwinHeartsSketch className="w-20 h-14 mx-auto mb-1 text-[#5A1B0E]" />
-                  <h2 className="font-display text-2xl font-bold uppercase tracking-wider">
+                  {/* <TwinHeartsSketch className="w-20 h-14 mx-auto mb-1 text-[#5A1B0E]" /> */}
+                  <h2 className="font-script text-3xl font-bold tracking-wider">
                     Konfirmasi & Ucapan
                   </h2>
                 </TornReveal>
                 <TornReveal delay={0.1}>
                   <RsvpSection />
                 </TornReveal>
-              </section> */}
+              </section>
 
               <TornReveal direction="up">
                 <TornPaperDivider fill="#5A1B0E" />
