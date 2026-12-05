@@ -76,7 +76,7 @@ So, here we are.
 
 From two strangers who once only knew each other from a distance, to two souls choosing forever. Slowly turning our little dreams into a beautiful reality, one chapter at a time.
 
-And when our day finally comes, we'll bring all those dreams a little closer to reality as we begin a new chapter together. With grateful hearts, endless love, and a little prayer to guide us into the life we've always dreamed of sharing.
+And when our day finally comes, we'll bring all those dreams a little closer to reality as we begin a new chapter together. With grateful hearts, endless love, and a countless prayer to guide us into the life we've always dreamed of sharing.
 
 And with that, we begin it all with one beautiful word—
 

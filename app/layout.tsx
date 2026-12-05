@@ -18,9 +18,37 @@ const caveat = Caveat({
   variable: "--font-script",
 });
 
+const siteUrl = "https://wedding-fitri-vijay.vercel.app";
+const ogImageUrl = "/images/og-image.png"; // Replace with the actual path to your OG image
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "The Wedding of Fitri & Vijay",
-  description: "Undangan Pernikahan Digital",
+  description:
+    "Undangan Pernikahan Digital — Minggu, 20 Desember 2026. Mohon doa restu dan kehadiran Saudara/i.",
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: siteUrl,
+    siteName: "The Wedding of Fitri & Vijay",
+    title: "The Wedding of Fitri & Vijay",
+    description:
+      "Undangan Pernikahan Digital — Minggu, 20 Desember 2026. Mohon doa restu dan kehadiran Saudara/i.",
+    images: [
+      {
+        url: ogImageUrl,
+        width: 1200,
+        height: 630,
+        alt: "The Wedding of Fitri & Vijay",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Wedding of Fitri & Vijay",
+    description: "Undangan Pernikahan Digital — Minggu, 20 Desember 2026.",
+    images: [ogImageUrl],
+  },
 };
 
 export default function RootLayout({
