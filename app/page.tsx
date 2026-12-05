@@ -389,7 +389,8 @@ function InvitationContent() {
                     Rangkaian Acara
                   </h2>
                   <p className="text-xs mt-1 opacity-80">
-                    Merupakan kehormatan bagi kami apabila Anda berkenan hadir
+                    Merupakan kehormatan bagi kami apabila Saudara/i berkenan
+                    hadir
                   </p>
                 </TornReveal>
 
@@ -515,8 +516,8 @@ function InvitationContent() {
                       Tanda Kasih
                     </h2>
                     <p className="text-xs mt-2 mb-4 text-[#5A1B0E]/80">
-                      Kehadiran, doa, dan restu Anda sudah lebih dari cukup bagi
-                      kami. Namun jika berkenan memberikan tanda kasih, Anda
+                      Kehadiran, doa, dan restu Saudara/i sudah lebih dari cukup
+                      bagi kami. Namun jika berkenan memberikan tanda kasih,
                       dapat mengirimkannya melalui:✨
                     </p>
 
@@ -580,7 +581,7 @@ function InvitationContent() {
                     {weddingData.couple.nickname}
                   </p>
                   <p className="text-xs opacity-75">
-                    Terima kasih atas doa dan kehadiran Anda
+                    Terima kasih atas doa dan kehadiran Saudara/i
                   </p>
                   <p className="text-xl font-script opacity-75 mt-1">
                     #CHEZingDreamWithFITRI
